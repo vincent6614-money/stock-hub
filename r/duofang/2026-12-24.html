@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><!--MOBILEFIT v3-->
+<meta name="viewport" id="mf-vp" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* 手機版／電腦版：與選股中心共用 hub.mode；電腦版＝原始桌面版面 */
+(function(){var m="mobile";try{m=localStorage.getItem("hub.mode")||"mobile"}catch(e){}
+if(m==="desktop"){document.documentElement.classList.add("mf-desk");document.getElementById("mf-vp").setAttribute("content","width=1200")}})();
+</script>
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:760px){
+  html:not(.mf-desk),html:not(.mf-desk) body{max-width:100%;overflow-x:hidden}
+  html:not(.mf-desk) body{min-width:0!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+  html:not(.mf-desk) body>*,html:not(.mf-desk) .container,html:not(.mf-desk) .wrap,html:not(.mf-desk) .wrapper,html:not(.mf-desk) main,html:not(.mf-desk) section,html:not(.mf-desk) header{max-width:100%!important;min-width:0!important;box-sizing:border-box}
+  html:not(.mf-desk) .mf-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  html:not(.mf-desk) img,html:not(.mf-desk) video,html:not(.mf-desk) canvas,html:not(.mf-desk) iframe{max-width:100%}
+  html:not(.mf-desk) pre{white-space:pre-wrap;word-break:break-word}
+  html:not(.mf-desk) input,html:not(.mf-desk) select,html:not(.mf-desk) textarea{font-size:16px!important}
+}
+#mf-mode{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:2147483000;display:flex;background:rgba(20,24,31,.88);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:2px;font:600 12px/1 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#mf-mode button{border:0;background:none;color:#aab4c0;font:inherit;padding:6px 9px;border-radius:99px;cursor:pointer}
+#mf-mode button.on{background:#e6edf3;color:#111}
+html.mf-desk #mf-mode{font-size:22px}
+</style>
+<script>
+(function(){var desk=document.documentElement.classList.contains("mf-desk");
+function bar(){if(window.top!==window||document.getElementById("mf-mode")||(!desk&&innerWidth>760))return;var b=document.createElement("div");b.id="mf-mode";
+b.innerHTML='<button data-m="mobile">📱 手機版</button><button data-m="desktop">🖥 電腦版</button>';
+b.querySelectorAll("button").forEach(function(x){if((x.dataset.m==="desktop")===desk)x.className="on";
+x.onclick=function(){if((x.dataset.m==="desktop")===desk)return;try{localStorage.setItem("hub.mode",x.dataset.m)}catch(e){}location.replace(location.pathname+"?m="+Date.now()+location.hash)}});document.body.appendChild(b)}
+function scrollsX(e){for(var p=e.parentElement;p&&p!==document.body;p=p.parentElement){var o=getComputedStyle(p).overflowX;if(o==="auto"||o==="scroll")return true}return false}
+function fit(){if(desk||innerWidth>760)return;document.querySelectorAll("table").forEach(function(t){if(t.closest(".mf-scroll")||t.parentElement.closest("table")||scrollsX(t))return;
+var w=document.createElement("div");w.className="mf-scroll";t.parentNode.insertBefore(w,t);w.appendChild(t)})}
+var q=0;function later(){if(!q){q=1;setTimeout(function(){q=0;fit()},50)}}
+document.addEventListener("DOMContentLoaded",function(){bar();fit();new MutationObserver(later).observe(document.body,{childList:true,subtree:true})})})();
+</script>
+<!--/MOBILEFIT--><meta charset="utf-8">
+
+<title>多方選股 v1｜台股｜2026-12-24 18:26</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;
+background:#0d1117;color:#e6edf3;font-family:"PingFang TC","Noto Sans TC",sans-serif;text-align:center}
+h1{font-size:20px;color:#58a6ff;margin:0 0 24px}
+h2{font-size:26px;margin:0 0 16px}
+p{margin:6px 0;font-size:14px;color:#8b949e}
+</style>
+<script>if(location.protocol==='file:'){var s=document.createElement('script');s.src='http://127.0.0.1:8765/api/ping.js';s.onload=function(){location.replace('http://127.0.0.1:8765/duofang/'+location.pathname.split('/').pop())};document.head.appendChild(s);}</script>
+</head><body><div>
+<h1>📊 多方選股 v1</h1><!--DAYPICK--><label class="day-pick" style="font-size:13px;color:#8b949e;white-space:nowrap">📅 歷史日期 <select style="background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:5px 8px;font-size:13px" onchange="goDay(this.value)"><option value="2026-12-24" selected>2026-12-24</option><option value="2026-12-23">2026-12-23</option><option value="2026-12-22">2026-12-22</option><option value="2026-12-21">2026-12-21</option><option value="2026-12-18">2026-12-18</option><option value="2026-12-17">2026-12-17</option><option value="2026-12-16">2026-12-16</option><option value="2026-12-15">2026-12-15</option><option value="2026-12-14">2026-12-14</option><option value="2026-12-11">2026-12-11</option><option value="2026-12-10">2026-12-10</option><option value="2026-12-09">2026-12-09</option><option value="2026-12-08">2026-12-08</option><option value="2026-12-07">2026-12-07</option><option value="2026-12-04">2026-12-04</option><option value="2026-12-03">2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-30">2026-11-30</option><option value="2026-11-27">2026-11-27</option><option value="2026-11-26">2026-11-26</option><option value="2026-11-25">2026-11-25</option></select></label><script>function goDay(d){if(!d)return;var n=location.pathname.split("/").pop();location.href=(/^\d{8}\.html$/.test(n)?d.replace(/-/g,""):d)+".html"}(function(){if(location.protocol==="file:"||location.hostname==="127.0.0.1")return;fetch("reports.json").then(function(r){return r.ok?r.json():null}).then(function(a){if(!a)return;var ok={};a.forEach(function(x){ok[String(x).replace(/-/g,"")]=1});document.querySelectorAll(".day-pick option").forEach(function(o){if(!ok[o.value.replace(/-/g,"")]&&!o.selected)o.remove()})}).catch(function(){})})()</script><!--/DAYPICK-->
+<h2>今日無符合條件的個股</h2>
+<p>資料日 2026/12/24 ｜ 產出 2026-12-24 18:26</p>
+<p>掃描 2304/2384 檔 ｜ 入選 0 檔</p>
+</div></body></html>
