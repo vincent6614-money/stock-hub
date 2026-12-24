@@ -1,8 +1,13 @@
+
 name: Sync Stock Data
 
 on:
   schedule:
+    # UTC time, Taiwan time = UTC + 8
+    # Taiwan: 09:15, 11:15, 13:15, 15:15,
+    # 17:15, 19:15, 21:15
     - cron: '15 1,3,5,7,9,11,13 * * *'
+
   workflow_dispatch:
 
 permissions:
@@ -11,16 +16,22 @@ permissions:
   id-token: write
 
 concurrency:
-  group: stock-sync-deploy
+  group: pages
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
 
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Checkout my repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - name: Download upstream repository
         run: |
@@ -28,15 +39,23 @@ jobs:
             https://github.com/opl2kiss-hash/stock-hub.git \
             /tmp/upstream
 
-      - name: Sync data and reports
+      - name: Validate upstream data
         run: |
           test -f /tmp/upstream/data/hub.json
           test -d /tmp/upstream/r
 
+          python3 -m json.tool \
+            /tmp/upstream/data/hub.json > /dev/null
+
+      - name: Sync data and reports
+        run: |
           mkdir -p data r
 
-          rsync -av --delete /tmp/upstream/data/ data/
-          rsync -av --delete /tmp/upstream/r/ r/
+          rsync -av --delete \
+            /tmp/upstream/data/ data/
+
+          rsync -av --delete \
+            /tmp/upstream/r/ r/
 
       - name: Commit and push changes
         run: |
@@ -50,7 +69,7 @@ jobs:
             echo "No data changes"
           else
             git commit -m "auto: sync stock data and reports"
-            git push
+            git push origin HEAD:main
           fi
 
       - name: Setup Pages
@@ -62,7 +81,5 @@ jobs:
           path: '.'
 
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v5
         id: deployment
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: actions/deploy-pages@v4
