@@ -1,4 +1,4 @@
-// 版本：2026-12-23 07:54
+// 版本：2026-12-24 08:05
 // 一律直接向網路拿最新（略過瀏覽器 10 分鐘快取）；只有斷線時才用存下來的舊版。
 const CACHE = "hub-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];

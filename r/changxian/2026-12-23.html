@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded",function(){bar();fit();new Mutation
 <!--/MOBILEFIT-->
 <meta charset="UTF-8">
 
-<title>長線翻倍選股 — 20261214</title>
+<title>長線翻倍選股 — 20261223</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -517,7 +517,7 @@ document.addEventListener("DOMContentLoaded",function(){bar();fit();new Mutation
 </style>
 </head>
 <body>
-<!--MKT--><div style="background:#7f1d1d;color:#fecaca;padding:10px 16px;border-radius:8px;margin:0 0 12px;font-weight:700">🔴 0050 87.05，低於 60 日均線 102.47（2026-12-14）。大盤偏弱：回測顯示此時進場多半虧損，建議暫停新買進或減量。</div><!--/MKT-->
+<!--MKT--><div style="background:#7f1d1d;color:#fecaca;padding:10px 16px;border-radius:8px;margin:0 0 12px;font-weight:700">🔴 0050 87.05，低於 60 日均線 100.06（2026-12-23）。大盤偏弱：回測顯示此時進場多半虧損，建議暫停新買進或減量。</div><!--/MKT-->
 <div class="container">
   <header>
     <div class="header-inner">
@@ -526,10 +526,10 @@ document.addEventListener("DOMContentLoaded",function(){bar();fit();new Mutation
         <div class="logo-sub">Long-term Doubling Stock Screener</div>
       </div>
       <div class="header-meta">
-        <div class="meta-date">2026.12.14</div>
+        <div class="meta-date">2026.12.23</div>
         <div class="meta-stats">
           <div class="stat-item">
-            <div class="stat-num" id="shown-count">0</div>
+            <div class="stat-num" id="shown-count">1</div>
             <div class="stat-label">篩出股票</div>
           </div>
           <div class="stat-item">
@@ -593,13 +593,40 @@ document.addEventListener("DOMContentLoaded",function(){bar();fit();new Mutation
     <div class="filter-actions">
       <button class="btn btn-primary" onclick="applyFilter()">套用篩選</button>
       <button class="btn btn-ghost" onclick="resetFilter()">重置</button>
-      <div class="result-count">顯示 <span id="shown-count2">0</span> 檔</div>
+      <div class="result-count">顯示 <span id="shown-count2">1</span> 檔</div>
     </div>
   </div>
 
   <!-- 股票清單 -->
   <div class="stocks-grid" id="stocks-grid">
-    <div class="no-result">目前無符合條件的股票，請調整篩選參數後重新執行。</div>
+    
+        <div class="stock-card" data-live-id="6794" data-c1="true" 
+             data-c2="true"
+             data-c3="false"
+             data-c4="true"
+             data-score="3">
+            <a href="https://www.wantgoo.com/stock/6794/technical-chart" target="_blank" class="card-link">
+                <div class="card-header">
+                    <div class="stock-info">
+                        <div class="stock-code">6794</div>
+                        <div class="stock-name">向榮生技</div>
+                        <div class="stock-group">生技醫療業</div>
+                    </div>
+                    <div class="price-info">
+                        <div class="price">81.5</div>
+                        <div class="change negative">-2.74%</div>
+                        <div class="screen-close" style="font-size:11px;opacity:.65">選股收盤 81.5</div>
+                    </div>
+                </div>
+                <div class="score-bar">
+                    <div class="score-fill" style="width:75.0%"></div>
+                    <span class="score-label">3/4 條件</span>
+                </div>
+                <div class="badges"><span class="badge badge-c1 active">漲停</span><span class="badge badge-c2 active">跳空</span><span class="badge badge-c3 ">新高+紅K</span><span class="badge badge-c4 active">量增</span></div>
+                <div class="details"><span class="detail-item">漲停：2026-11-17（26日前）</span><span class="detail-item">跳空：2026-11-24（漲停後第5日）</span><span class="detail-item">量比：4.48x</span></div>
+                <div class="view-btn">查看技術圖 →</div>
+            </a>
+        </div>
   </div>
 </div>
 
@@ -681,7 +708,7 @@ document.addEventListener("DOMContentLoaded",function(){bar();fit();new Mutation
     }
   });
 </script>
-<script type="application/json" id="result-data">[]</script>
+<script type="application/json" id="result-data">[{"symbol": "6794", "name": "向榮生技"}]</script>
 <script>
 // 即時報價：盤中每 10 秒向本機報價服務更新；連不上時保留選股日收盤價
 (function () {
@@ -739,5 +766,61 @@ document.addEventListener("DOMContentLoaded",function(){bar();fit();new Mutation
   setInterval(() => { if (inHours()) refresh(); }, 10000);
 })();
 </script>
+
+<!--MASCORE--><script>(function(){var S={"6794":{"g":"A","s":75,"pull":false,"d17":11.2,"why":"多頭排列、MA17上彎、MA95不下彎、MACD多方、接近高點、波動小","n":"向榮生技"}},COL={A:"#16a34a",B:"#b7791f",C:"#6b7280"};
+function code(e){var m=/wantgoo\.com\/stock\/(?:etf\/)?([0-9A-Za-z]+)/.exec(e.getAttribute("href")||"")||/openChart\(['"]?([0-9A-Za-z]+)/.exec(e.getAttribute("onclick")||"");return m?m[1].toUpperCase():null}
+function el(t,cls,text){var e=document.createElement(t);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function badge(d){var b=el("span","ms-b","均"+d.g+" "+d.s+(d.pull?" ↩":""));b.style.background=COL[d.g];b.dataset.g=d.g;b.dataset.s=d.s;b.title="均線評分 "+d.s+"／100："+(d.why||"無符合條件")+"（距MA17 "+d.d17+"%）";return b}
+function add(){document.querySelectorAll('a[href*="wantgoo.com/stock/"],td.name-cell[onclick]').forEach(function(e){
+if(e.closest("#ms-panel"))return;var c=code(e),d=c&&S[c];if(!d)return;
+var card=e.classList.contains("card-link"),box=e.tagName==="TD"?e:card?(e.querySelector(".stock-name")||e):e.parentNode;
+if(box.querySelector(".ms-b"))return;if(box===e||card)box.appendChild(badge(d));else e.after(badge(d))})}
+function panel(){var keys=Object.keys(S).sort(function(a,b){return S[b].s-S[a].s||S[b].pull-S[a].pull||a.localeCompare(b)});
+var p=el("details");p.id="ms-panel";var n={A:0,B:0,C:0},pl=0;keys.forEach(function(k){n[S[k].g]++;if(S[k].pull)pl++});
+p.appendChild(el("summary",null,"均線評分（本頁個股）　A "+n.A+"｜B "+n.B+"｜C "+n.C+"｜↩量縮回踩 "+pl));
+p.appendChild(el("div","ms-note","A≥75、B 55–74、C<55。多頭排列25、量縮回踩MA17(±3%)20、MA17上彎10、MA95不下彎10、MACD多方10、接近高點10、波動小10、流動性5。代表條件符合程度，不是勝率。"));
+["A","B"].forEach(function(g){var list=keys.filter(function(k){return S[k].g===g});if(!list.length)return;var row=el("div","ms-row");
+var h=el("b",null,g+" 級");h.style.color=COL[g];row.appendChild(h);list.forEach(function(k){var a=el("a","ms-i",k+" "+S[k].n+" "+S[k].s+(S[k].pull?" ↩":""));
+a.href="https://www.wantgoo.com/stock/"+k+"/technical-chart";a.target="_blank";a.rel="noopener";a.title=S[k].why;row.appendChild(a)});p.appendChild(row)});
+var host=document.querySelector("main")||document.body,h1=host.querySelector("h1");if(h1&&h1.parentNode===host)h1.after(p);else host.prepend(p)}
+var on=false,btn;
+function key(tr){for(var i=0;i<tr.cells.length;i++){var b=tr.cells[i].querySelector(".ms-b");if(b&&b.closest("tr")===tr)return{g:b.dataset.g,s:+b.dataset.s}}return null}
+function order(){document.querySelectorAll("table").forEach(function(t){Array.prototype.forEach.call(t.tBodies,function(body){
+var groups=[];Array.prototype.forEach.call(body.rows,function(r){if(r.querySelector("th"))return;
+if(r.cells.length===1&&r.cells[0].colSpan>1&&groups.length){groups[groups.length-1].rows.push(r);return}
+if(r.msN==null)r.msN=r.sectionRowIndex;groups.push({rows:[r],k:key(r),n:r.msN})});
+if(!groups.some(function(x){return x.k}))return;
+var want=groups.slice().sort(function(a,b){if(!on)return a.n-b.n;if(!a.k||!b.k)return !a.k-!b.k||a.n-b.n;return a.k.g.localeCompare(b.k.g)||b.k.s-a.k.s||a.n-b.n});
+if(want.every(function(x,i){return x===groups[i]}))return;want.forEach(function(x){x.rows.forEach(function(r){body.appendChild(r)})})})})}
+function set(v){on=v;btn.className=v?"on":"";btn.textContent=v?"✓ 已依 ABC 排序（按此還原）":"依 ABC 排序";order()}
+function button(){var p=document.getElementById("ms-panel");btn=el("button");btn.id="ms-abc";btn.type="button";btn.onclick=function(){set(!on)};p.before(btn);set(false)}
+function yieldTo(e){if(!on||!e.target.closest)return;if(e.type==="click"?e.target.closest("th"):e.target.matches("select")){on=false;btn.className="";btn.textContent="依 ABC 排序";
+document.querySelectorAll("tr").forEach(function(r){r.msN=null})}}
+document.addEventListener("click",yieldTo,true);document.addEventListener("change",yieldTo,true);
+var st=el("style");st.textContent=".ms-b{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;color:#fff;font:700 11px/1.6 -apple-system,sans-serif;vertical-align:middle;white-space:nowrap;cursor:help}"
++"#ms-panel{margin:10px 0;padding:10px 14px;border:1px solid rgba(128,140,160,.45);border-radius:12px;font-size:13px;text-align:left}#ms-panel summary{cursor:pointer;font-weight:700}"
++"#ms-panel .ms-note{opacity:.7;font-size:12px;margin:6px 0}#ms-panel .ms-row{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;max-height:180px;overflow:auto}#ms-panel a.ms-i{color:inherit;text-decoration:underline;text-underline-offset:3px}"
++"#ms-abc{display:block;margin:10px 0 0;padding:6px 14px;border-radius:10px;border:1px solid #2563eb;background:transparent;color:inherit;cursor:pointer;font:700 13px -apple-system,sans-serif}#ms-abc.on{background:#2563eb;color:#fff}";
+document.head.appendChild(st);panel();button();
+var q=0;function later(){if(!q){q=1;requestAnimationFrame(function(){q=0;add();if(on)order()})}}
+add();new MutationObserver(later).observe(document.body,{childList:true,subtree:true})})();</script><!--/MASCORE-->
+
+<!--SPARK--><script>(function(){var D={"6794":[[46,41,41,48,76,61,50,42,40,35,29,28,28,30,28,25,27,25,26,25,25,23,22,7,8,9,4,7,4,6,4,11,19,52,32,14,9,7,22,0,10,11,29,39,37,41,34,34,18,15,33,32,43,42,48,42,78,96,100,89],[58,57,56,56,57,58,57,55,54,52,50,48,46,45,43,41,39,38,37,36,35,32,30,27,25,23,22,20,19,18,16,15,15,16,17,16,15,14,14,13,13,13,14,16,18,20,22,24,24,24,23,23,24,26,29,30,34,39,45,48],[69,69,68,68,68,68,67,67,67,66,66,65,65,64,63,63,62,61,60,60,59,58,58,57,56,55,55,54,53,52,52,51,51,50,50,49,48,48,47,46,45,44,43,43,43,42,42,42,41,41,40,40,39,39,39,39,39,39,40,40]]},NS="http://www.w3.org/2000/svg",bg=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[0,0,0]).map(Number),light=(bg.length<4||bg[3]>0)&&bg[0]+bg[1]+bg[2]>400;
+function svg(g){var s=document.createElementNS(NS,"svg"),W=104,H=30,n=g[0].length-1;
+s.setAttribute("width",W);s.setAttribute("height",H);s.setAttribute("viewBox","0 0 "+W+" "+H);s.setAttribute("class","mini-k");s.setAttribute("role","img");
+s.setAttribute("aria-label","近60日走勢");var t=document.createElementNS(NS,"title");t.textContent="近60日：股價（"+(light?"黑":"白")+"）、MA17（橘）、MA95（藍）";s.appendChild(t);
+[[2,"#4b8ff0"],[1,"#f0a020"],[0,light?"#1d2733":"#e5edf8"]].forEach(function(p){var l=document.createElementNS(NS,"polyline"),a=[];
+g[p[0]].forEach(function(v,j){if(v!==null)a.push((1+j/n*(W-2)).toFixed(1)+","+(H-2-v/100*(H-4)).toFixed(1))});
+l.setAttribute("points",a.join(" "));l.setAttribute("fill","none");l.setAttribute("stroke",p[1]);l.setAttribute("stroke-width","1.4");s.appendChild(l)});return s}
+function code(e){var m=/wantgoo\.com\/stock\/(?:etf\/)?([0-9A-Za-z]+)/.exec(e.getAttribute("href")||"")||/openChart\(['"]?([0-9A-Za-z]+)/.exec(e.getAttribute("onclick")||"");return m?m[1].toUpperCase():null}
+function add(){document.querySelectorAll('a[href*="wantgoo.com/stock/"],td.name-cell[onclick]').forEach(function(e){
+var c=code(e),g=c&&D[c];if(!g)return;
+var card=e.classList.contains("card-link"),box=e.tagName==="TD"?e:card?(e.querySelector(".stock-name")||e):e.parentNode;
+if(box.querySelector(".mini-k"))return;
+if(box.tagName==="TD"){box.classList.add("mini-td");if(getComputedStyle(box).position==="static")box.style.position="relative"}else if(card)box.style.whiteSpace="nowrap";
+if(box===e||card)box.appendChild(svg(g));else e.after(svg(g))})}
+var st=document.createElement("style");st.textContent=".mini-k{display:inline-block;vertical-align:middle;margin-left:10px;background:"+(light?"transparent":"#0f1a2c")+";border-radius:4px;padding:1px;box-sizing:content-box}td.mini-td{padding-right:124px!important}td.mini-td>.mini-k{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin:0}";document.head.appendChild(st);
+var q=0;function later(){if(!q){q=1;requestAnimationFrame(function(){q=0;add()})}}
+add();new MutationObserver(later).observe(document.body,{childList:true,subtree:true})})();</script><!--/SPARK-->
 </body>
 </html>
