@@ -7,9 +7,11 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: sync-stock-data
+  group: stock-sync-deploy
   cancel-in-progress: false
 
 jobs:
@@ -19,8 +21,6 @@ jobs:
     steps:
       - name: Checkout my repository
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
 
       - name: Download upstream repository
         run: |
@@ -35,11 +35,8 @@ jobs:
 
           mkdir -p data r
 
-          rsync -av --delete \
-            /tmp/upstream/data/ data/
-
-          rsync -av --delete \
-            /tmp/upstream/r/ r/
+          rsync -av --delete /tmp/upstream/data/ data/
+          rsync -av --delete /tmp/upstream/r/ r/
 
       - name: Commit and push changes
         run: |
@@ -51,8 +48,21 @@ jobs:
 
           if git diff --cached --quiet; then
             echo "No data changes"
-            exit 0
+          else
+            git commit -m "auto: sync stock data and reports"
+            git push
           fi
 
-          git commit -m "auto: sync stock data and reports"
-          git push
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5
+        id: deployment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
